@@ -157,6 +157,52 @@ Command-line install and uninstall:
 | Chrome shows a "Disable developer mode extensions" prompt | Just close it. Do not click "Disable" |
 | Logs | `%LOCALAPPDATA%\DLsiteBoostHelper\host.log`, `core.log` |
 
+## FAQ
+
+### Why do I need to run `DLsiteBoostHelperHost.exe`?
+
+In short: a Chrome extension cannot start a proxy program by itself, so it needs a small local program to do that.
+
+#### Why the EXE is required
+
+This is a Chrome security restriction. An extension cannot run programs on its own, and it cannot write to the Windows registry.
+
+To route DLsite through DLBooster's nodes, this extension has to run a proxy core (sing-box) on your computer. The only way Chrome lets an extension talk to a local program is **Native Messaging**, with a program that has been registered in advance. `DLsiteBoostHelperHost.exe` is that program.
+
+#### What the program does
+
+- Reads DLBooster's node settings on your computer (`user\settings.dat`)
+- When you open DLsite, starts sing-box locally and forwards only DLsite's connections to DLBooster's nodes
+- Switches to the next node when one fails
+- Exits when you close DLsite or Chrome
+
+#### What it does not do
+
+- It does not start with Windows or keep running in the background
+- It does not need administrator rights. It only writes to the current user's registry (HKCU), to tell Chrome where the program is
+- It does not change system settings or other websites' connections. Only DLsite goes through the proxy
+- It has no built-in nodes, and it sends no data to the developer's servers
+
+#### Why Windows shows "Windows protected your PC"
+
+The program is not code-signed. Code-signing certificates cost money every year, and free tools made by individuals usually don't have one.
+
+The warning only means "unknown publisher". It does not mean a virus was detected. Click **More info** → **Run anyway** to continue.
+
+#### If you still have doubts
+
+You don't have to trust me. You can check for yourself:
+
+1. **All source code is public (GPL-3.0)**: <https://github.com/GornBear/DLsite-Boost-Helper>. You can check exactly what the program does.
+2. **Build it yourself**: run `build.ps1` from the repository. It builds the EXE with the .NET compiler that ships with Windows, so you don't need to use my files (see [Building from source](#building-from-source)).
+3. **Check the hashes**: the [Releases page](https://github.com/GornBear/DLsite-Boost-Helper/releases/latest) includes `SHA256SUMS.txt`, so you can confirm your download was not tampered with.
+4. **sing-box is the official build**: `core\sing-box.exe` is the unmodified official sing-box v1.14.7 release. Its SHA-256 is `314ef85ceff7a847c8c44d99cbfabfb906b1c00e227655ad38b1dbbb2aa563a3`, which you can compare with [sing-box's official GitHub release](https://github.com/SagerNet/sing-box/releases/tag/v1.14.7).
+5. **Scan it for viruses**: you can upload it to [VirusTotal](https://www.virustotal.com/) first. A few antivirus engines sometimes flag proxy tools by mistake, so go by what most engines report.
+
+#### How to stop using it
+
+On the extension's options page, click 「解除安裝本機程式」 (Uninstall local program). This removes the registry entry. Then just delete the folder. Logs are kept in `%LOCALAPPDATA%\DLsiteBoostHelper\`; you can delete that folder too if you don't need them.
+
 ## License
 
 Copyright (C) 2026 GornBear

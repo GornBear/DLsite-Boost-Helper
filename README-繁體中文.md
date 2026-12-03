@@ -26,6 +26,7 @@
 - [隱私](#隱私)
 - [搬移資料夾與解除安裝](#搬移資料夾與解除安裝)
 - [疑難排解](#疑難排解)
+- [常見問題](#常見問題)
 - [從原始碼建置](#從原始碼建置)
 - [檔案說明](#檔案說明)
 - [授權](#授權)
@@ -204,6 +205,52 @@ DLsite 分頁 ──► Chrome (PAC：只有 DLsite 網域走代理)
 | Chrome 啟動時跳出「停用開發人員模式擴充功能」提示 | 這是 Chrome 對未封裝擴充功能的提醒，關閉提示即可。**不要按「停用」**，否則擴充功能會停止運作 |
 | 所有節點皆無法連線 | 開啟一次 DLBooster 讓它更新節點清單，再到彈出視窗按「重新測速」 |
 | 紀錄檔 | `%LOCALAPPDATA%\DLsiteBoostHelper\host.log`、`core.log` |
+
+## 常見問題
+
+### 為什麼需要執行 `DLsiteBoostHelperHost.exe`？
+
+簡單說：Chrome 擴充功能本身不能啟動代理程式，所以需要一個本機小程式幫忙。
+
+#### 為什麼一定要有這個 EXE
+
+這是 Chrome 的安全限制。擴充功能不能自己執行程式，也不能寫入 Windows 登錄檔。
+
+本擴充功能要讓 DLsite 透過 DLBooster 的節點連線，就必須在電腦上執行代理核心（sing-box）。Chrome 只允許用「原生訊息（Native Messaging）」的方式，和一個事先登錄過的本機程式溝通。`DLsiteBoostHelperHost.exe` 就是這個程式。
+
+#### 這個程式會做什麼
+
+- 讀取你電腦上 DLBooster 的節點設定（`user\settings.dat`）
+- 開啟 DLsite 時，在本機啟動 sing-box，只把 DLsite 的連線轉送到 DLBooster 的節點
+- 節點失效時自動切換到下一個
+- 關閉 DLsite 或 Chrome 後自動結束
+
+#### 它不會做什麼
+
+- 不會開機常駐，也不會在背景一直執行
+- 不需要系統管理員權限，只寫入目前使用者的登錄檔（HKCU），用來告訴 Chrome 程式在哪裡
+- 不會修改系統設定，也不會更改其他網站的連線，只有 DLsite 走代理
+- 沒有內建任何節點，也不會把資料傳到開發者的伺服器
+
+#### 為什麼 Windows 會顯示「Windows 已保護您的電腦」
+
+這個程式沒有數位簽章。程式碼簽章憑證每年要付費，個人開發的免費工具通常不會購買。
+
+這個警告只表示「發行者未知」，不代表偵測到病毒。按「其他資訊」→「仍要執行」即可繼續。
+
+#### 如果你還是不放心
+
+不需要相信我，你可以自己確認：
+
+1. **原始碼全部公開（GPL-3.0）**：<https://github.com/GornBear/DLsite-Boost-Helper>，可以檢查程式到底做了什麼。
+2. **自己編譯**：執行 repo 裡的 `build.ps1`，用 Windows 內建的 .NET 編譯器產生 EXE，不必使用我提供的檔案（見[從原始碼建置](#從原始碼建置)）。
+3. **核對雜湊值**：[Release 頁面](https://github.com/GornBear/DLsite-Boost-Helper/releases/latest)附有 `SHA256SUMS.txt`，可以確認下載的檔案沒有被竄改。
+4. **sing-box 是官方原版**：`core\sing-box.exe` 是未經修改的 sing-box v1.14.7 官方發行檔，SHA-256 為 `314ef85ceff7a847c8c44d99cbfabfb906b1c00e227655ad38b1dbbb2aa563a3`，可以和 [sing-box 官方 GitHub Release](https://github.com/SagerNet/sing-box/releases/tag/v1.14.7) 比對。
+5. **病毒掃描**：可以先上傳到 [VirusTotal](https://www.virustotal.com/) 掃描。代理工具偶爾會被少數防毒軟體誤判，請以多數引擎的結果為準。
+
+#### 不想用了怎麼辦
+
+在擴充功能選項頁按「解除安裝本機程式」，就會刪除登錄檔項目。之後直接刪除資料夾即可。紀錄檔放在 `%LOCALAPPDATA%\DLsiteBoostHelper\`，不需要的話也可以一併刪除。
 
 ## 從原始碼建置
 
