@@ -1,0 +1,8 @@
+# 建置產物與第三方執行檔：放在 GitHub Releases 的壓縮檔裡，不放進 repo
+/DLsiteBoostHelperHost.exe
+/core/sing-box.exe
+
+# 打包輸出
+/dist/
+*.zip
+*.rar

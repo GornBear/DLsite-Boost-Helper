@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<!-- DLsite-Boost-Helper | Copyright (C) 2026 GornBear | SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>DLsite-Boost-Helper</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="popup">
+  <header>
+    <img src="icons/icon32.png" alt="" width="24" height="24">
+    <h1>DLsite-Boost-Helper</h1>
+    <span id="status" class="pill">…</span>
+  </header>
+
+  <section class="row">
+    <label class="toggle">
+      <input type="checkbox" id="enabled" role="switch">
+      <span class="track" aria-hidden="true"><span class="state on">ON</span><span class="state off">OFF</span><span class="knob"></span></span>
+      <span class="toggle-desc">開啟 DLsite 時自動啟用代理</span>
+    </label>
+  </section>
+
+  <p id="message" class="message" hidden></p>
+  <button id="setup" class="primary block" hidden>前往安裝本機程式</button>
+
+  <section id="current" class="current" hidden>
+    <div class="muted small">目前節點</div>
+    <div class="current-line"><strong id="currentName">-</strong> <span id="currentDelay" class="muted"></span></div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="muted small">節點</span>
+      <button id="retest" class="small-btn" disabled>重新測速</button>
+    </div>
+    <ul id="nodes" class="nodes"><li class="muted small">開啟 DLsite 後會自動測試節點</li></ul>
+  </section>
+
+  <section>
+    <div class="muted small">紀錄</div>
+    <ul id="events" class="events"></ul>
+  </section>
+
+  <footer>
+    <div id="source" class="muted tiny"></div>
+    <div class="footer-row">
+      <a href="#" id="options" class="tiny">擴充功能選項（本機程式 / DLBooster 設定）</a>
+      <button id="optionsGear" class="gear" title="擴充功能選項" aria-label="擴充功能選項"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M9.96 4.37L10.36 1.63L13.64 1.63L14.04 4.37A7.9 7.9 0 0 1 15.95 5.16L15.95 5.16L18.17 3.51L20.49 5.83L18.84 8.05A7.9 7.9 0 0 1 19.63 9.96L19.63 9.96L22.37 10.36L22.37 13.64L19.63 14.04A7.9 7.9 0 0 1 18.84 15.95L18.84 15.95L20.49 18.17L18.17 20.49L15.95 18.84A7.9 7.9 0 0 1 14.04 19.63L14.04 19.63L13.64 22.37L10.36 22.37L9.96 19.63A7.9 7.9 0 0 1 8.05 18.84L8.05 18.84L5.83 20.49L3.51 18.17L5.16 15.95A7.9 7.9 0 0 1 4.37 14.04L4.37 14.04L1.63 13.64L1.63 10.36L4.37 9.96A7.9 7.9 0 0 1 5.16 8.05L5.16 8.05L3.51 5.83L5.83 3.51L8.05 5.16A7.9 7.9 0 0 1 9.96 4.37ZM15.4 12A3.4 3.4 0 1 0 8.6 12A3.4 3.4 0 1 0 15.4 12Z"/></svg></button>
+    </div>
+  </footer>
+  <script src="popup.js"></script>
+</body>
+</html>

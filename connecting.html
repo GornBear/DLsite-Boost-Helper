@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<!-- DLsite-Boost-Helper | Copyright (C) 2026 GornBear | SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>DLsite-Boost-Helper：正在連線…</title>
+<link rel="icon" href="icons/icon32.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="connecting">
+  <main class="card">
+    <img src="icons/icon128.png" alt="" width="64" height="64">
+    <h1 id="title">正在連線至 DLBooster 節點…</h1>
+    <div class="spinner" id="spinner"></div>
+    <p id="message" class="muted">首次開啟 DLsite 時需要幾秒鐘啟動代理並測試節點</p>
+    <p id="target" class="target"></p>
+    <div id="actions" class="actions" hidden>
+      <button id="setup" class="primary" hidden>前往安裝本機程式</button>
+      <button id="download" hidden>下載 DLBooster</button>
+      <button id="retry" class="primary">重試</button>
+      <button id="disable">停用自動代理並直接開啟</button>
+    </div>
+  </main>
+  <script src="connecting.js"></script>
+</body>
+</html>

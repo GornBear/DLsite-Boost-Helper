@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<!-- DLsite-Boost-Helper | Copyright (C) 2026 GornBear | SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>DLsite-Boost-Helper：選項</title>
+<link rel="icon" href="icons/icon32.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="options">
+  <main>
+    <header>
+      <img src="icons/icon48.png" alt="" width="40" height="40">
+      <div>
+        <h1>DLsite-Boost-Helper</h1>
+        <div class="muted small">擴充功能 v<span id="extVersion"></span></div>
+      </div>
+    </header>
+
+    <p class="requirement small">
+      <b>本擴充功能必須搭配 DLBooster 使用。</b>
+      本擴充功能沒有內建任何節點，節點清單一律從你電腦上的 DLBooster 讀取。
+      請先到 <a href="https://dlbooster.com/global/" target="_blank" rel="noopener">DLBooster 官網</a> 下載 DLBooster。
+    </p>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>本機程式</h2>
+        <span id="hostPill" class="pill">檢查中…</span>
+      </div>
+
+      <!-- 已安裝 -->
+      <div id="installed" hidden>
+        <dl class="kv">
+          <dt>版本</dt><dd id="hostVersion"></dd>
+          <dt>位置</dt><dd id="hostPath" class="path"></dd>
+          <dt>節點來源</dt><dd id="hostSource"></dd>
+        </dl>
+        <p id="versionWarn" class="warn" hidden></p>
+        <p id="coreWarn" class="warn" hidden>找不到 sing-box.exe：請確認 core 資料夾內的檔案完整。</p>
+        <div class="actions left">
+          <button id="recheck1">重新檢查</button>
+          <button id="uninstall" class="danger">解除安裝本機程式</button>
+          <button id="uninstallAll" class="danger">解除安裝本機程式並移除擴充功能</button>
+        </div>
+      </div>
+
+      <!-- 未安裝 -->
+      <div id="notInstalled" hidden>
+        <p>
+          Chrome 不允許擴充功能自行執行程式或寫入登錄檔，所以第一次使用時需要手動執行一次安裝程式。
+          安裝只會寫入目前使用者的設定（HKCU），不需要系統管理員權限，也不會開機常駐。
+        </p>
+        <ol class="steps">
+          <li>開啟此擴充功能所在的資料夾（就是在 <code>chrome://extensions</code> 按「載入未封裝項目」時選擇的
+            <b>DLsite-Boost-Helper</b> 資料夾）。</li>
+          <li>雙擊資料夾裡的 <code>DLsiteBoostHelperHost.exe</code>。</li>
+          <li>在出現的視窗按右下角的「<b>安裝</b>」。</li>
+        </ol>
+        <p class="muted small" id="autoCheck">安裝完成後，此頁面會自動偵測。</p>
+        <p class="muted small" id="hostError"></p>
+        <div class="actions left">
+          <button id="recheck2" class="primary">重新檢查</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="dirPanel" hidden>
+      <div class="panel-head">
+        <h2>DLBooster 主程式資料夾</h2>
+        <span id="dlbPill" class="pill">檢查中…</span>
+      </div>
+
+      <!-- 找不到 DLBooster：本擴充功能沒有內建節點，無法使用 -->
+      <div id="dlbMissing" class="missing" hidden>
+        <h3>請先下載 DLBooster</h3>
+        <p id="dlbMissingReason" class="small">
+          找不到 DLBooster。本擴充功能沒有內建任何節點，必須搭配 DLBooster 才能使用。
+        </p>
+        <ol class="small">
+          <li>到 DLBooster 官網下載 DLBooster。</li>
+          <li>按「選擇 DLBooster 資料夾…」，在跳出的視窗中選擇 <code>DLBooster.exe</code> 所在的資料夾。</li>
+        </ol>
+        <div class="actions left">
+          <a class="button primary" href="https://dlbooster.com/global/" target="_blank" rel="noopener">前往 DLBooster 官網下載</a>
+          <button id="browseDir2">選擇 DLBooster 資料夾…</button>
+        </div>
+      </div>
+
+      <p class="muted small">
+        節點清單會從 DLBooster 主程式的 <code>user\settings.dat</code> 讀取，DLBooster 更新節點後這裡也會跟著更新。
+      </p>
+      <p class="small">
+        <b>下載 DLBooster 後，請按「選擇資料夾…」，選擇 DLBooster.exe 所在的資料夾。</b>
+        <span class="muted">擴充功能放在 DLBooster 資料夾內，或與它放在同一層時，會自動偵測，不用設定。</span>
+      </p>
+      <div class="dir-row">
+        <div id="dirShow" class="dir-show"></div>
+        <button id="browseDir" class="primary">選擇資料夾…</button>
+        <button id="autoDir" hidden>改回自動偵測</button>
+      </div>
+      <p id="dirMsg" class="small"></p>
+    </section>
+
+    <section class="panel">
+      <h2>自動代理</h2>
+      <label class="toggle">
+        <input type="checkbox" id="enabled" role="switch">
+        <span class="track" aria-hidden="true"><span class="state on">ON</span><span class="state off">OFF</span><span class="knob"></span></span>
+        <span class="toggle-desc">開啟 DLsite 時自動啟用代理</span>
+      </label>
+    </section>
+  </main>
+
+  <dialog id="confirmDlg" class="confirm">
+    <h3 id="confirmTitle"></h3>
+    <p id="confirmBody"></p>
+    <p id="confirmPath" class="path" hidden></p>
+    <p id="confirmError" class="error small"></p>
+    <div class="dlg-actions">
+      <button id="confirmCancel">取消</button>
+      <button id="confirmOk" class="danger-fill"></button>
+    </div>
+  </dialog>
+  <script src="options.js"></script>
+</body>
+</html>

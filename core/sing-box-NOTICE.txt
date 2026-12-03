@@ -1,0 +1,23 @@
+﻿sing-box (bundled third-party software / 隨附的第三方軟體)
+==========================================================
+
+This folder contains an UNMODIFIED copy of sing-box v1.14.7 (sing-box.exe),
+used by DLsite-Boost-Helper as its proxy core.
+sing-box has no affiliation with DLsite-Boost-Helper.
+
+  Project : https://github.com/SagerNet/sing-box
+  Source  : https://github.com/SagerNet/sing-box/tree/v1.14.7
+  Binary  : https://github.com/SagerNet/sing-box/releases/download/v1.14.7/sing-box-1.14.7-windows-amd64.zip
+            (SHA-256 of the zip: 61b1041bf371c8c275fca15987419110a1a4f4fae3221d89b40c6b4b84cb9924)
+  License : GNU General Public License v3.0 or later
+            - Copyright notice and additional terms: LICENSE-sing-box.txt (in this folder)
+            - Full license text: ../LICENSE
+
+本資料夾內的 sing-box.exe 是「未經修改」的 sing-box v1.14.7，
+DLsite-Boost-Helper 用它作為代理核心。sing-box 與本專案沒有任何關係。
+
+  專案網址：https://github.com/SagerNet/sing-box
+  原始碼  ：https://github.com/SagerNet/sing-box/tree/v1.14.7
+  授權條款：GPL-3.0-or-later
+            版權聲明與附加條款見本資料夾的 LICENSE-sing-box.txt，
+            授權全文見上一層的 LICENSE。
