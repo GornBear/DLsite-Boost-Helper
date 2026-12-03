@@ -54,6 +54,10 @@
 
 ## 安裝與設定
 
+### ⬇️ [下載 DLsite-Boost-Helper（最新版，zip / rar）](https://github.com/GornBear/DLsite-Boost-Helper/releases/latest)
+
+> 另外也需要 **DLBooster**：[下載 DLBooster](https://dlbooster.com/global/)
+
 ### 步驟 1：下載 DLBooster（必要）
 
 1. 到 DLBooster 官網下載：<https://dlbooster.com/global/>

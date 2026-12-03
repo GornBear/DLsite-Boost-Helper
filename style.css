@@ -167,6 +167,9 @@ button.danger { color: var(--bad); border-color: var(--bad); }
 }
 button.block { width: 100%; margin: 6px 0; }
 footer a { color: var(--accent); display: inline-block; margin-top: 4px; }
+.opt-footer { margin: 28px 0 8px; text-align: center; font-size: 12px; color: var(--muted); }
+.opt-footer a { margin-top: 0; }
+.opt-footer .sep { margin: 0 6px; }
 .footer-row { display: flex; justify-content: flex-end; align-items: center; gap: 4px; margin-top: 4px; }
 .footer-row a { margin-top: 0; text-align: right; }
 button.gear {

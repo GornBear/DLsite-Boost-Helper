@@ -38,6 +38,10 @@ A Chrome extension that works alongside [DLBooster](https://dlbooster.com/global
 
 ## Installation
 
+### ⬇️ [Download DLsite-Boost-Helper (latest release, zip / rar)](https://github.com/GornBear/DLsite-Boost-Helper/releases/latest)
+
+> You also need **DLBooster**: [download DLBooster](https://dlbooster.com/global/)
+
 Detailed step-by-step instructions (in Traditional Chinese) are in [README-繁體中文.md](README-%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87.md) and in `Readme.txt` inside the download. In short:
 
 1. **Download DLBooster** from <https://dlbooster.com/global/>. Put it in a permanent folder (extract it first if it's a zip) and open it once so it downloads the node list.

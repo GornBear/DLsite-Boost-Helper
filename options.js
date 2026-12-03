@@ -5,6 +5,7 @@
 const $ = id => document.getElementById(id);
 const extVersion = chrome.runtime.getManifest().version;
 $('extVersion').textContent = extVersion;
+$('footVersion').textContent = extVersion;
 
 let pollTimer = null;
 let busy = false;
