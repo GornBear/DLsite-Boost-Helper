@@ -28,7 +28,9 @@
 - [疑難排解](#疑難排解)
 - [從原始碼建置](#從原始碼建置)
 - [檔案說明](#檔案說明)
+- [授權](#授權)
 - [第三方軟體](#第三方軟體)
+- [使用 Claude 製作](#使用-claude-製作)
 
 ## 功能
 
@@ -220,12 +222,28 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 |---|---|
 | `manifest.json`、`*.js`、`*.html`、`style.css`、`icons\` | Chrome 擴充功能（Manifest V3） |
 | `DLsiteBoostHelperHost.exe` | 本機程式（雙擊開啟安裝／解除安裝視窗） |
-| `core\sing-box.exe` | VMess 核心（[sing-box](https://github.com/SagerNet/sing-box)） |
+| `core\sing-box.exe` | VMess 核心（[sing-box](https://github.com/SagerNet/sing-box) v1.14.7，未經修改） |
+| `core\sing-box-NOTICE.txt`、`core\LICENSE-sing-box.txt` | sing-box 的版本、原始碼連結與授權聲明 |
 | `src\` | 本機程式原始碼 |
 | `build.ps1` | 建置腳本 |
 | `Readme.txt` | 給使用者的純文字使用說明（內容與本文件相同） |
+| `LICENSE` | GNU General Public License v3.0 授權全文 |
+
+## 授權
+
+Copyright (C) 2026 GornBear
+
+DLsite-Boost-Helper 是自由軟體，以 [GNU General Public License](LICENSE) 第 3 版或（依你的選擇）任何更新的版本授權（GPL-3.0-or-later）。你可以依照該授權條款重新散布或修改本程式；散布修改後的版本時，也必須以相同授權公開原始碼。
+
+本程式不提供任何擔保，詳見 [LICENSE](LICENSE)。
+
+本授權只涵蓋本專案自己的程式碼與文件，不授予 DLsite、DLBooster 名稱或商標的任何權利，也不改變 DLBooster 的使用條款。
 
 ## 第三方軟體
 
-- [sing-box](https://github.com/SagerNet/sing-box)，授權條款為 GPL-3.0-or-later，見 `core\LICENSE-sing-box.txt`。
+- 本專案隨附未經修改的 sing-box v1.14.7 作為代理核心（GPL-3.0-or-later，原始碼：<https://github.com/SagerNet/sing-box/tree/v1.14.7>）。sing-box 與本專案沒有任何關係。詳見 `core\sing-box-NOTICE.txt` 與 `core\LICENSE-sing-box.txt`。
 - DLBooster 是第三方程式，本專案不包含、也不散布 DLBooster 的任何部分。
+
+## 使用 Claude 製作
+
+本專案的程式碼與文件是使用 Anthropic 的 AI 助理 [Claude](https://claude.ai)（Claude Code）製作的。

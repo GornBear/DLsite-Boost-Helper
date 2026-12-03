@@ -129,10 +129,12 @@ Command-line install and uninstall:
 |---|---|
 | `manifest.json`, `*.js`, `*.html`, `style.css`, `icons\` | Chrome extension (Manifest V3) |
 | `DLsiteBoostHelperHost.exe` | Local program (double-click it to open the install / uninstall window) |
-| `core\sing-box.exe` | VMess core ([sing-box](https://github.com/SagerNet/sing-box)) |
+| `core\sing-box.exe` | VMess core ([sing-box](https://github.com/SagerNet/sing-box) v1.14.7, unmodified) |
+| `core\sing-box-NOTICE.txt`, `core\LICENSE-sing-box.txt` | sing-box version, source link and license notice |
 | `src\` | Local program source code |
 | `build.ps1` | Build script |
-| `Readme.txt` | Step-by-step instructions for users |
+| `Readme.txt` | Step-by-step instructions for users (Traditional Chinese) |
+| `LICENSE` | GNU General Public License v3.0 |
 
 ## Troubleshooting
 
@@ -144,7 +146,21 @@ Command-line install and uninstall:
 | Chrome shows a "Disable developer mode extensions" prompt | Just close it. Do not click "Disable" |
 | Logs | `%LOCALAPPDATA%\DLsiteBoostHelper\host.log`, `core.log` |
 
+## License
+
+Copyright (C) 2026 GornBear
+
+DLsite-Boost-Helper is free software: you can redistribute it and/or modify it under the terms of the [GNU General Public License](LICENSE) as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version (GPL-3.0-or-later).
+
+It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY. See the [LICENSE](LICENSE) file for details.
+
+The license covers only this project's own code and documentation. It grants no rights to the DLsite or DLBooster names or trademarks, and it does not change DLBooster's terms of service.
+
 ## Third-party software
 
-- [sing-box](https://github.com/SagerNet/sing-box), licensed under GPL-3.0-or-later. See `core\LICENSE-sing-box.txt`.
+- This project bundles an unmodified copy of sing-box v1.14.7 as its proxy core (GPL-3.0-or-later; source: <https://github.com/SagerNet/sing-box/tree/v1.14.7>). sing-box has no affiliation with this project. See `core\sing-box-NOTICE.txt` and `core\LICENSE-sing-box.txt`.
 - DLBooster is a third-party program. This project does not include or redistribute any part of DLBooster.
+
+## Made with Claude
+
+This project, including its code and documentation, was made with [Claude](https://claude.ai) (Claude Code), an AI assistant by Anthropic.
