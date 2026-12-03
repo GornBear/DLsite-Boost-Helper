@@ -2,7 +2,7 @@
 // Copyright (C) 2026 GornBear
 // SPDX-License-Identifier: GPL-3.0-or-later
 //
-// 閒置時 DLsite 頁面會被導向這裡 (connecting.html#<原始網址>)，
+// 閒置時 DLsite／Ci-en 頁面會被導向這裡 (connecting.html#<原始網址>)，
 // 等待代理就緒後再回到原始網址。
 
 const href = location.href;
@@ -10,7 +10,7 @@ const raw = href.includes('#') ? href.slice(href.indexOf('#') + 1) : '';
 let target = null;
 try {
   const u = new URL(raw);
-  if (/^https?:$/.test(u.protocol) && /(^|\.)dlsite\.(com|jp)$/i.test(u.hostname)) target = u.href;
+  if (/^https?:$/.test(u.protocol) && /(^|\.)(dlsite\.(com|jp)|ci-en\.(net|jp))$/i.test(u.hostname)) target = u.href;
 } catch { /* 無效網址 */ }
 
 const $ = id => document.getElementById(id);

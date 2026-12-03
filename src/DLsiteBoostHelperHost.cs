@@ -4,7 +4,7 @@
 //
 // Chrome 只會在擴充功能呼叫 runtime.connectNative() 時啟動本程式，
 // 本程式再啟動 sing-box (VMess 用戶端) 提供本機 SOCKS5 代理。
-// 擴充功能斷線 (關閉所有 DLsite 分頁 / 關閉 Chrome) 時，stdin 收到 EOF，
+// 擴充功能斷線 (關閉所有 DLsite／Ci-en 分頁 / 關閉 Chrome) 時，stdin 收到 EOF，
 // 本程式會結束 sing-box 並退出；sing-box 也被放進 Job Object，
 // 即使本程式意外被終止，sing-box 也會一併被系統結束，不會殘留在背景。
 //
@@ -55,7 +55,7 @@ namespace DLsiteBoostHelper
         static readonly object CoreLock = new object();
         static readonly JavaScriptSerializer Json = new JavaScriptSerializer { MaxJsonLength = int.MaxValue };
 
-        public const string Version = "1.0.0";
+        public const string Version = "1.0.1";
         public const string HostName = "com.dlsite_boost_helper.host";
         public const string ExtensionId = "ebfnfkbnbpfjikeifimfppicappianme";
         const string RegPath = @"Software\Google\Chrome\NativeMessagingHosts\" + HostName;
@@ -919,7 +919,7 @@ namespace DLsiteBoostHelper
                        "請先到 https://dlbooster.com/global/ 下載 DLBooster，" +
                        "再到 Chrome 的擴充功能選項頁設定「DLBooster 主程式資料夾」。";
             return "本機程式安裝完成。\n\n已找到 DLBooster：" + Host.FindDlboosterDir() +
-                   "\n\n回到 Chrome，在擴充功能選項頁按「重新檢查」，或直接開啟 DLsite 即可使用。";
+                   "\n\n回到 Chrome，在擴充功能選項頁按「重新檢查」，或直接開啟 DLsite、Ci-en 即可使用。";
         }
 
         static void Info(string text)

@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "DLsite-Boost-Helper",
-  "version": "1.0.0",
-  "description": "搭配 DLBooster 使用：開啟 DLsite 時自動透過 DLBooster 的節點代理連線，節點失效時自動切換，關閉 DLsite 後自動結束。需要先安裝 DLBooster。",
+  "version": "1.0.1",
+  "description": "搭配 DLBooster 使用：開啟 DLsite 或 Ci-en 時自動透過 DLBooster 的節點代理連線，節點失效時自動切換，關閉後自動結束。需要先下載 DLBooster。",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAh8ME6V3HmnM6txwLz2fnkujnqzHfebnTJc+X2NP37Ye4yLgAwtZCNuxNSPdcRtbO82d0et5Q8pT6oSNAZh3sPYH/CFzeini824NZEbeSLylKCeevh32T86KJ8ahO6q5OVNAUeTXOn5a3XfxRlPkUghHYFuTGB/QtTPeLLkbZLK/IyUE3Md+XxagtsWgECJTfoDyOzUkWvhnR9jZyWCEZXKjqLnswjMg+TfdtPwMN4X6yisrlXQqh4bGfSqp032Zh/XcSGoR2QNgaVk/ocUZyhP3SUtR4fCvgqAozdjKwILxnlYZARuGDI6LR+Z+R5M16BzZil63w4YB/q7H0WC2xUwIDAQAB",
   "minimum_chrome_version": "116",
   "background": {

@@ -5,18 +5,22 @@
 // 本擴充功能不內建任何節點：節點清單由使用者電腦上的 DLBooster 提供 (經由本機程式讀取)。
 //
 // 流程：
-//  閒置時：一條 DNR 規則把 DLsite 的頁面導向 connecting.html（不會有任何請求先直連出去），
+//  觸發網站：DLsite（含 DLsite Play 等 *.dlsite.com 子網域）與 Ci-en。
+//  閒置時：一條 DNR 規則把觸發網站的頁面導向 connecting.html（不會有任何請求先直連出去），
 //          背景不執行任何程式（service worker 會被 Chrome 自動休眠）。
-//  開啟 DLsite：connecting.html 通知背景 → connectNative 啟動本機 host → host 啟動 sing-box
-//          → 測試所有節點延遲並選擇最快者 → 套用只針對 DLsite 網域的 PAC → 頁面繼續載入。
+//  開啟觸發網站：connecting.html 通知背景 → connectNative 啟動本機 host → host 啟動 sing-box
+//          → 測試所有節點延遲並選擇最快者 → 套用只針對 DLBooster 代理網域清單的 PAC → 頁面繼續載入。
 //  使用中：每 15 秒檢查目前節點；DLsite 請求出現連線錯誤時立即檢查；
 //          節點失效 → 重新測速並自動切換到可用節點，並重新載入載入失敗的分頁。
-//  關閉所有 DLsite 分頁：等待 10 秒緩衝 → 清除代理設定 → 中斷 host（sing-box 一併結束）。
+//  關閉所有觸發網站的分頁：等待 10 秒緩衝 → 清除代理設定 → 中斷 host（sing-box 一併結束）。
 
 const HOST_NAME = 'com.dlsite_boost_helper.host';
 const DLBOOSTER_URL = 'https://dlbooster.com/global/';
 const TEST_URL = 'https://www.dlsite.com/favicon.ico';
-const TRIGGER_PATTERNS = ['*://*.dlsite.com/*', '*://*.dlsite.jp/*'];
+// 開啟這些網站時才啟動代理（DLBooster 官方 QA：支援 DLsite 及 Ci-en、DLsite Play 等相關網站）
+const TRIGGER_DOMAINS = ['dlsite.com', 'dlsite.jp', 'ci-en.net', 'ci-en.jp'];
+const TRIGGER_PATTERNS = TRIGGER_DOMAINS.map(d => `*://*.${d}/*`);
+const TRIGGER_REGEX = '^https?://([a-z0-9-]+\\.)*(' + TRIGGER_DOMAINS.map(d => d.replace(/\./g, '\\.')).join('|') + ')(:[0-9]+)?([/?#].*)?$';
 const PROXIED_PATTERNS = chrome.runtime.getManifest().host_permissions.filter(p => !p.includes('127.0.0.1'));
 
 const HEALTH_INTERVAL_MS = 15000;
@@ -24,7 +28,7 @@ const RETRY_INTERVAL_MS = 20000;
 const STOP_GRACE_MS = 10000;
 const TEST_TIMEOUT_MS = 5000;
 
-const RULE_REDIRECT = 1; // dynamic：閒置時攔截 DLsite 主頁面
+const RULE_REDIRECT = 1; // dynamic：閒置時攔截觸發網站的主頁面
 const RULE_ALLOW = 2;    // session：代理就緒後放行
 
 const NET_ERRORS = new Set([
@@ -137,7 +141,7 @@ async function setRedirectRule(on) {
       redirect: { regexSubstitution: chrome.runtime.getURL('connecting.html') + '#\\0' }
     },
     condition: {
-      regexFilter: '^https?://([a-z0-9-]+\\.)*dlsite\\.(com|jp)(:[0-9]+)?([/?#].*)?$',
+      regexFilter: TRIGGER_REGEX,
       resourceTypes: ['main_frame']
     }
   }] : [];
@@ -149,7 +153,7 @@ async function setAllowRule(on) {
     id: RULE_ALLOW,
     priority: 2,
     action: { type: 'allow' },
-    condition: { requestDomains: ['dlsite.com', 'dlsite.jp'], resourceTypes: ['main_frame'] }
+    condition: { requestDomains: TRIGGER_DOMAINS, resourceTypes: ['main_frame'] }
   }] : [];
   await chrome.declarativeNetRequest.updateSessionRules({ removeRuleIds: [RULE_ALLOW], addRules: add });
 }
@@ -277,7 +281,7 @@ async function nativeOnce(msg) {
   return r;
 }
 
-// 先前因為找不到本機程式 / DLBooster 而失敗：問題排除後清除錯誤，重新偵測 DLsite 分頁
+// 先前因為找不到本機程式 / DLBooster 而失敗：問題排除後清除錯誤，重新偵測 DLsite／Ci-en 分頁
 function clearSetupError(st) {
   if (S.status !== 'error') return;
   const kind = setupKind(S.message);
@@ -521,7 +525,7 @@ chrome.webRequest.onErrorOccurred.addListener(d => {
   if (sessionRunning()) checkSoon();
 }, { urls: PROXIED_PATTERNS });
 
-// ------------------------------------------------------------------ 分頁偵測：開啟 / 關閉 DLsite
+// ------------------------------------------------------------------ 分頁偵測：開啟 / 關閉 DLsite、Ci-en
 
 function scheduleRecount() {
   clearTimer('recount');
@@ -541,7 +545,7 @@ async function recount() {
       S.timers.stop = null;
       enqueue(async () => {
         if (await dlsiteInUse()) return;
-        await stopSession('已關閉所有 DLsite 分頁，代理已停止');
+        await stopSession('已關閉所有 DLsite／Ci-en 分頁，代理已停止');
       });
     }, STOP_GRACE_MS);
   }

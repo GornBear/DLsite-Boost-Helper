@@ -189,7 +189,7 @@ function dirButtons(disabled) {
 }
 
 function showDirResult(st) {
-  if (st.dlboosterReady) dirMsg(`已設定。節點來源：${st.source}（${st.nodeCount} 個節點），下次開啟 DLsite 時生效。`, 'ok-text');
+  if (st.dlboosterReady) dirMsg(`已設定。節點來源：${st.source}（${st.nodeCount} 個節點），下次開啟 DLsite 或 Ci-en 時生效。`, 'ok-text');
   else dirMsg('仍找不到 DLBooster：請先下載 DLBooster 並開啟一次，再選擇 DLBooster.exe 所在的資料夾。', 'error');
   renderHost({ installed: true, ...st });
 }

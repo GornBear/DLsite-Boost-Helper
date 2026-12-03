@@ -2,7 +2,7 @@
 
 # DLsite-Boost-Helper
 
-搭配 [DLBooster](https://dlbooster.com/global/) 使用的 Chrome 擴充功能。開啟 DLsite 時，會自動讓 **只有 DLsite** 透過 DLBooster 的節點連線；節點失效時自動切換到其他節點；關閉 DLsite 後自動結束。
+搭配 [DLBooster](https://dlbooster.com/global/) 使用的 Chrome 擴充功能。開啟 DLsite 或 Ci-en 時，會自動讓 **只有 DLsite 相關網站** 透過 DLBooster 的節點連線；節點失效時自動切換到其他節點；關閉後自動結束。
 
 > [!IMPORTANT]
 > **本擴充功能必須搭配 DLBooster 使用，沒有內建任何節點。**
@@ -35,12 +35,14 @@
 
 ## 功能
 
-- **開啟 DLsite 時自動啟用**：只有 DLsite 相關網域會走代理，其他網站完全不受影響。
+- **開啟 DLsite 或 Ci-en 時自動啟用**：只有 DLBooster 支援的 DLsite 相關網域會走代理，其他網站完全不受影響。
+  - 會自動啟動代理的網站：DLsite（`dlsite.com`、`dlsite.jp`，含 DLsite Play 等子網域）、Ci-en（`ci-en.net`、`ci-en.jp`）。
+  - 代理啟動後，DLBooster 設定中的其他相關網域（例如 Chobit、にじよめ、comipo）也會一起走代理。
 - **節點失效自動切換**
-  - 每 15 秒檢查目前節點；DLsite 請求出現連線錯誤時也會立即檢查。
+  - 每 15 秒檢查目前節點；走代理的請求出現連線錯誤時也會立即檢查。
   - 失效時重新測試所有節點，切換到最快的可用節點。
   - 自動重新載入載入失敗的分頁。
-- **關閉 DLsite 就結束**：關閉所有 DLsite 分頁 10 秒後，代理設定會還原，本機程式也會結束。
+- **關閉就結束**：關閉所有 DLsite 與 Ci-en 分頁 10 秒後，代理設定會還原，本機程式也會結束。
 - **不會開機常駐**：沒有開機自動啟動、沒有系統服務；本機程式只在 Chrome 需要時才啟動。
 - **不需要憑證、驅動程式或系統管理員權限**。
 - **讀取 DLBooster 的節點清單**：DLBooster 更新節點後，本擴充功能也會跟著更新。
@@ -128,11 +130,11 @@ Chrome 每次啟動都會從這個資料夾讀取擴充功能，所以載入之�
 
 ### 步驟 7：確認開啟代理
 
-1. 確認選項頁最下方的「自動代理」開關是綠色的 **ON**（開啟 DLsite 時自動啟用代理）。
+1. 確認選項頁最下方的「自動代理」開關是綠色的 **ON**（開啟 DLsite 或 Ci-en 時自動啟用代理）。
 2. 開啟 <https://www.dlsite.com/>。第一次會先顯示「正在連線至 DLBooster 節點…」，約 1～3 秒後自動進入 DLsite。
 3. 工具列圖示出現綠色的 `ON`，就表示已經透過節點連線。
 
-完成！之後只要開啟 DLsite 就會自動連線，不需要再做任何設定。
+完成！之後只要開啟 DLsite 或 Ci-en 就會自動連線，不需要再做任何設定。
 
 ## 使用方式
 
@@ -144,7 +146,7 @@ Chrome 每次啟動都會從這個資料夾讀取擴充功能，所以載入之�
 | `…` | 連線中／切換節點中 |
 | `!` | 連線失敗（點擊圖示查看原因） |
 | `OFF` | 已停用自動代理 |
-| （無） | 待機中，沒有開啟 DLsite |
+| （無） | 待機中，沒有開啟 DLsite 或 Ci-en |
 
 ### 彈出視窗
 
@@ -160,7 +162,7 @@ Chrome 每次啟動都會從這個資料夾讀取擴充功能，所以載入之�
 ## 運作方式
 
 ```
-DLsite 分頁 ──► Chrome (PAC：只有 DLsite 網域走代理)
+DLsite／Ci-en 分頁 ──► Chrome (PAC：只有 DLsite 相關網域走代理)
                   │ SOCKS5 127.0.0.1:<隨機埠>
                   ▼
              sing-box (VMess 用戶端) ──► DLBooster 的節點（從 DLBooster 的設定讀取）
@@ -170,6 +172,7 @@ DLsite 分頁 ──► Chrome (PAC：只有 DLsite 網域走代理)
              擴充功能背景程式（測速、選擇節點、監控、自動切換）
 ```
 
+- **走代理的網域**：DLBooster 設定中的代理網域清單（DLsite、Ci-en、Chobit 等 DLsite 相關網站），其他網站一律直接連線。
 - **節點來源**：`DLBooster 資料夾\user\settings.dat`，讀不到時改讀 `config.yaml`。沒有任何內建節點，找不到 DLBooster 時不會連線。
 - **DLBooster 資料夾的尋找順序**：
   1. 選項頁選擇的資料夾；
@@ -180,7 +183,7 @@ DLsite 分頁 ──► Chrome (PAC：只有 DLsite 網域走代理)
 ## 隱私
 
 - 擴充功能與本機程式不會收集或上傳任何資料。
-- 只會讀取你電腦上 DLBooster 的設定檔，也只會代理 DLsite 相關網域。
+- 只會讀取你電腦上 DLBooster 的設定檔，也只會代理 DLsite、Ci-en 等 DLsite 相關網域。
 - 設定與紀錄只存在你的電腦：`%LOCALAPPDATA%\DLsiteBoostHelper\`。
 
 ## 搬移資料夾與解除安裝
@@ -221,15 +224,15 @@ DLsite 分頁 ──► Chrome (PAC：只有 DLsite 網域走代理)
 #### 這個程式會做什麼
 
 - 讀取你電腦上 DLBooster 的節點設定（`user\settings.dat`）
-- 開啟 DLsite 時，在本機啟動 sing-box，只把 DLsite 的連線轉送到 DLBooster 的節點
+- 開啟 DLsite 或 Ci-en 時，在本機啟動 sing-box，只把 DLsite 相關網站的連線轉送到 DLBooster 的節點
 - 節點失效時自動切換到下一個
-- 關閉 DLsite 或 Chrome 後自動結束
+- 關閉 DLsite／Ci-en 分頁或 Chrome 後自動結束
 
 #### 它不會做什麼
 
 - 不會開機常駐，也不會在背景一直執行
 - 不需要系統管理員權限，只寫入目前使用者的登錄檔（HKCU），用來告訴 Chrome 程式在哪裡
-- 不會修改系統設定，也不會更改其他網站的連線，只有 DLsite 走代理
+- 不會修改系統設定，也不會更改其他網站的連線，只有 DLsite 相關網站走代理
 - 沒有內建任何節點，也不會把資料傳到開發者的伺服器
 
 #### 為什麼 Windows 會顯示「Windows 已保護您的電腦」

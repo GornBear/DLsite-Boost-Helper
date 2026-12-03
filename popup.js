@@ -39,7 +39,7 @@ function render(st) {
   if (!st.nodes.length) {
     const li = document.createElement('li');
     li.className = 'muted small';
-    li.textContent = '開啟 DLsite 後會自動測試節點';
+    li.textContent = '開啟 DLsite 或 Ci-en 後會自動測試節點';
     ul.append(li);
   }
   for (const n of st.nodes) {

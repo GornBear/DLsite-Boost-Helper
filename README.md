@@ -2,7 +2,7 @@
 
 # DLsite-Boost-Helper
 
-A Chrome extension that works alongside [DLBooster](https://dlbooster.com/global/). When you open DLsite, it automatically routes **DLsite only** through DLBooster's nodes. If a node fails, it switches to another one. When you close DLsite, it stops.
+A Chrome extension that works alongside [DLBooster](https://dlbooster.com/global/). When you open DLsite or Ci-en, it automatically routes **only DLsite-related sites** through DLBooster's nodes. If a node fails, it switches to another one. When you close them, it stops.
 
 > [!IMPORTANT]
 > **This extension requires DLBooster. It does not include any nodes.**
@@ -18,12 +18,14 @@ A Chrome extension that works alongside [DLBooster](https://dlbooster.com/global
 
 ## Features
 
-- **Turns on automatically when you open DLsite.** Only DLsite-related domains go through the proxy. Other sites are not affected at all.
+- **Turns on automatically when you open DLsite or Ci-en.** Only the DLsite-related domains that DLBooster supports go through the proxy. Other sites are not affected at all.
+  - Sites that start the proxy: DLsite (`dlsite.com`, `dlsite.jp`, including subdomains such as DLsite Play) and Ci-en (`ci-en.net`, `ci-en.jp`).
+  - Once the proxy is running, the other related domains in DLBooster's settings (such as Chobit, nijiyome and comipo) go through it too.
 - **Switches nodes when one fails.**
-  - Checks the current node every 15 seconds, and right away when a DLsite request hits a connection error.
+  - Checks the current node every 15 seconds, and right away when a proxied request hits a connection error.
   - On failure, re-tests every node and switches to the fastest one that works.
   - Reloads any tab that failed to load.
-- **Stops when you close DLsite.** 10 seconds after you close every DLsite tab, it restores your proxy settings and the local program exits.
+- **Stops when you close them.** 10 seconds after you close every DLsite and Ci-en tab, it restores your proxy settings and the local program exits.
 - **Does not run at startup.** It adds no startup entry and no system service. The local program only starts when Chrome needs it.
 - **Needs no certificates, drivers or administrator rights.**
 - **Reads DLBooster's node list.** When DLBooster updates its nodes, this extension picks up the change.
@@ -62,7 +64,7 @@ Detailed step-by-step instructions (in Traditional Chinese) are in [README-繁�
 
 ## How to use
 
-- The first time you open DLsite, a 「正在連線至 DLBooster 節點…」 (Connecting to DLBooster nodes…) page appears for about 1–3 seconds. Once connected, it goes on to the address you opened.
+- The first time you open DLsite or Ci-en, a 「正在連線至 DLBooster 節點…」 (Connecting to DLBooster nodes…) page appears for about 1–3 seconds. Once connected, it goes on to the address you opened.
 - Toolbar icon badges:
 
   | Badge | Meaning |
@@ -71,6 +73,7 @@ Detailed step-by-step instructions (in Traditional Chinese) are in [README-繁�
   | `…` | Connecting or switching nodes |
   | `!` | Connection failed |
   | `OFF` | Auto proxy is turned off |
+  | (none) | Idle: no DLsite or Ci-en tab is open |
 
 - Click the icon to:
   - turn auto proxy on or off with the ON/OFF switch;
@@ -83,7 +86,7 @@ Detailed step-by-step instructions (in Traditional Chinese) are in [README-繁�
 ## How it works
 
 ```
-DLsite tab ──► Chrome (PAC: only DLsite domains go through the proxy)
+DLsite / Ci-en tab ──► Chrome (PAC: only DLsite-related domains go through the proxy)
                  │ SOCKS5 127.0.0.1:<random port>
                  ▼
             sing-box (VMess client) ──► DLBooster nodes (read from DLBooster's settings)
@@ -93,6 +96,7 @@ DLsite tab ──► Chrome (PAC: only DLsite domains go through the proxy)
             Extension background script (speed tests, node choice, monitoring, automatic switching)
 ```
 
+- **Proxied domains:** the proxy domain list in DLBooster's settings (DLsite, Ci-en, Chobit and other DLsite-related sites). Every other site connects directly.
 - **Node source:** `DLBooster folder\user\settings.dat`, with `config.yaml` as the fallback. Nothing is built in. If DLBooster can't be found, the extension won't connect.
 - **How DLBooster is found:**
   1. the folder set on the options page;
@@ -103,7 +107,7 @@ DLsite tab ──► Chrome (PAC: only DLsite domains go through the proxy)
 ## Privacy
 
 - The extension and the local program do not collect or upload any data.
-- They only read DLBooster's settings file on your computer, and they only proxy DLsite-related domains.
+- They only read DLBooster's settings file on your computer, and they only proxy DLsite-related domains such as DLsite and Ci-en.
 - Settings and logs stay on your computer in `%LOCALAPPDATA%\DLsiteBoostHelper\`.
 
 ## Uninstalling
@@ -172,15 +176,15 @@ To route DLsite through DLBooster's nodes, this extension has to run a proxy cor
 #### What the program does
 
 - Reads DLBooster's node settings on your computer (`user\settings.dat`)
-- When you open DLsite, starts sing-box locally and forwards only DLsite's connections to DLBooster's nodes
+- When you open DLsite or Ci-en, starts sing-box locally and forwards only DLsite-related sites' connections to DLBooster's nodes
 - Switches to the next node when one fails
-- Exits when you close DLsite or Chrome
+- Exits when you close your DLsite / Ci-en tabs or Chrome
 
 #### What it does not do
 
 - It does not start with Windows or keep running in the background
 - It does not need administrator rights. It only writes to the current user's registry (HKCU), to tell Chrome where the program is
-- It does not change system settings or other websites' connections. Only DLsite goes through the proxy
+- It does not change system settings or other websites' connections. Only DLsite-related sites go through the proxy
 - It has no built-in nodes, and it sends no data to the developer's servers
 
 #### Why Windows shows "Windows protected your PC"
