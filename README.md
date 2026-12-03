@@ -41,12 +41,13 @@ A Chrome extension that works alongside [DLBooster](https://dlbooster.com/global
 Detailed step-by-step instructions (in Traditional Chinese) are in [README-繁體中文.md](README-%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87.md) and in `Readme.txt` inside the download. In short:
 
 1. **Download DLBooster** from <https://dlbooster.com/global/>. Put it in a permanent folder (extract it first if it's a zip) and open it once so it downloads the node list.
-2. Download this project and put the `DLsite-Boost-Helper` folder in a permanent location.
+2. Download the latest `DLsite-Boost-Helper-v*.zip` (or `.rar`) from [Releases](https://github.com/GornBear/DLsite-Boost-Helper/releases), extract it, and put the `DLsite-Boost-Helper` folder in a permanent location.
    - Put it **in the same parent folder as the DLBooster folder** (for example `D:\Apps\DLBooster_1.3.4` and `D:\Apps\DLsite-Boost-Helper`) and DLBooster is found automatically.
    - Do not put it in Downloads, on the desktop, or inside a zip file.
 3. Open `chrome://extensions` in Chrome and turn on **Developer mode** (top right).
 4. Click **Load unpacked** and choose the `DLsite-Boost-Helper` folder.
 5. The options page opens automatically. Double-click `DLsiteBoostHelperHost.exe` in the folder and click **安裝** (Install).
+   - The program is not code-signed, so Windows SmartScreen may show "Windows protected your PC". Click **More info** → **Run anyway**. The full source is in `src\` if you want to check it or build it yourself.
 6. In the options page's 「DLBooster 主程式資料夾」 (DLBooster folder) section:
    - Green 「已找到」 means DLBooster was found.
    - Red 「請先下載 DLBooster」 means it was not. Click 「選擇資料夾…」 (Choose folder…) and, in the Windows folder picker that opens, choose the folder that contains `DLBooster.exe`.
@@ -116,6 +117,12 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 - It compiles `src\DLsiteBoostHelperHost.cs` into `DLsiteBoostHelperHost.exe`.
 - If `core\sing-box.exe` is missing, it downloads it from sing-box's official GitHub Releases and checks its SHA256.
 
+To package a release (the zip and rar on the Releases page, plus `SHA256SUMS.txt`; needs 7-Zip and WinRAR):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\pack.ps1
+```
+
 Command-line install and uninstall:
 
 ```powershell
@@ -132,7 +139,7 @@ Command-line install and uninstall:
 | `core\sing-box.exe` | VMess core ([sing-box](https://github.com/SagerNet/sing-box) v1.14.7, unmodified) |
 | `core\sing-box-NOTICE.txt`, `core\LICENSE-sing-box.txt` | sing-box version, source link and license notice |
 | `src\` | Local program source code |
-| `build.ps1` | Build script |
+| `build.ps1`, `pack.ps1` | Build script and release packaging script (`pack.ps1` is only in the source repository) |
 | `Readme.txt` | Step-by-step instructions for users (Traditional Chinese) |
 | `LICENSE` | GNU General Public License v3.0 |
 

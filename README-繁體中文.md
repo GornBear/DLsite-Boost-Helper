@@ -63,7 +63,9 @@
 > 之後不需要開著 DLBooster 的加速功能，本擴充功能只會讀取它的節點清單。
 > 若節點全部失效，再開啟一次 DLBooster 讓它更新節點清單即可。
 
-### 步驟 2：把擴充功能資料夾放到固定的位置
+### 步驟 2：下載本擴充功能，放到固定的位置
+
+到 [Releases](https://github.com/GornBear/DLsite-Boost-Helper/releases) 下載最新的 `DLsite-Boost-Helper-v*.zip`（或 `.rar`），解壓縮後得到 `DLsite-Boost-Helper` 資料夾。
 
 Chrome 每次啟動都會從這個資料夾讀取擴充功能，所以載入之後，**請不要移動、改名或刪除這個資料夾**。
 
@@ -98,6 +100,7 @@ Chrome 每次啟動都會從這個資料夾讀取擴充功能，所以載入之�
 （之後也可以在 `chrome://extensions` → DLsite-Boost-Helper →「詳細資料」→「擴充功能選項」開啟，或點擊工具列圖示後按右下角的齒輪。）
 
 1. 打開 `DLsite-Boost-Helper` 資料夾，雙擊 `DLsiteBoostHelperHost.exe`。
+   本程式沒有數位簽章，Windows 可能會顯示「Windows 已保護您的電腦」：按「其他資訊」→「仍要執行」。想先確認內容的話，完整原始碼在 `src\` 資料夾。
 2. 在出現的視窗中按右下角的「安裝」。安裝完成的訊息會顯示是否已找到 DLBooster。
 3. 回到 Chrome 的選項頁，畫面會自動變成「已安裝」（沒有變的話，按「重新檢查」）。
 
@@ -209,6 +212,12 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 - 會把 `src\DLsiteBoostHelperHost.cs` 編譯成 `DLsiteBoostHelperHost.exe`。
 - 若沒有 `core\sing-box.exe`，會從 sing-box 官方 GitHub Releases 下載，並核對 SHA256。
 
+打包 Release（Releases 頁面上的 zip、rar 與 `SHA256SUMS.txt`，需要 7-Zip 與 WinRAR）：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\pack.ps1
+```
+
 命令列安裝／解除安裝：
 
 ```powershell
@@ -225,7 +234,7 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 | `core\sing-box.exe` | VMess 核心（[sing-box](https://github.com/SagerNet/sing-box) v1.14.7，未經修改） |
 | `core\sing-box-NOTICE.txt`、`core\LICENSE-sing-box.txt` | sing-box 的版本、原始碼連結與授權聲明 |
 | `src\` | 本機程式原始碼 |
-| `build.ps1` | 建置腳本 |
+| `build.ps1`、`pack.ps1` | 建置腳本與 Release 打包腳本（`pack.ps1` 只在原始碼 repo 裡） |
 | `Readme.txt` | 給使用者的純文字使用說明（內容與本文件相同） |
 | `LICENSE` | GNU General Public License v3.0 授權全文 |
 
