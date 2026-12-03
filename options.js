@@ -7,6 +7,9 @@ const extVersion = chrome.runtime.getManifest().version;
 $('extVersion').textContent = extVersion;
 $('footVersion').textContent = extVersion;
 
+// 節點來源是 DLBooster 內附的 config.yaml：表示從未開啟過 DLBooster，清單可能已過期
+const isBootstrap = source => /(^|[\\/])config\.yaml$/i.test(source || '');
+
 let pollTimer = null;
 let busy = false;
 
@@ -43,7 +46,11 @@ function renderHost(st) {
     hostFolder = st.exePath.replace(/\\[^\\]+$/, '');
     // 沒有內建節點：找不到 DLBooster 時無法使用，紅字提醒「請先下載 DLBooster」
     const missing = !st.dlboosterReady;
-    $('hostSource').textContent = missing ? '找不到 DLBooster（沒有可用的節點）' : `${st.source}（${st.nodeCount} 個節點）`;
+    const boot = !missing && isBootstrap(st.source);
+    $('hostSource').textContent = missing ? '找不到 DLBooster（沒有可用的節點）'
+      : `${st.source}（${st.nodeCount} 個節點${boot ? '，DLBooster 內附的初始清單' : ''}）`;
+    $('bootstrapWarn').hidden = !boot;
+    $('bootstrapWarn').textContent = boot ? '目前使用 DLBooster 內附的初始節點清單（config.yaml），可能不是最新的。建議開啟 DLBooster 並按一次「開始」，讓它下載最新的節點清單（會存成 user\\settings.dat），完成後可以關閉 DLBooster，再按「重新檢查」。' : '';
     $('hostSource').className = missing ? 'error' : '';
     if (missing) {
       const a = document.createElement('a');

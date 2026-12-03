@@ -65,7 +65,9 @@
 
 1. 到 DLBooster 官網下載：<https://dlbooster.com/global/>
 2. 放到固定的資料夾（下載的是壓縮檔的話請先解壓縮），並記下 `DLBooster.exe` 所在的資料夾，例如 `D:\Apps\DLBooster_1.3.4`。
-3. 開啟一次 DLBooster，讓它下載最新的節點清單。
+3. 開啟 DLBooster 並按一次「開始」，讓它下載最新的節點清單（會存成 `user\settings.dat`），之後可以關閉 DLBooster。
+
+> 剛下載的 DLBooster 還沒有 `user` 資料夾。這時本擴充功能會改用 DLBooster 內附的初始節點清單（`config.yaml`），通常也能連線，但這份清單是 DLBooster 發行時就固定的，DLBooster 更換節點後就會失效。選項頁的「節點來源」顯示 `config.yaml` 時，會提醒你開啟一次 DLBooster。
 
 > 之後不需要開著 DLBooster 的加速功能，本擴充功能只會讀取它的節點清單。
 > 若節點全部失效，再開啟一次 DLBooster 讓它更新節點清單即可。
@@ -173,7 +175,7 @@ DLsite／Ci-en 分頁 ──► Chrome (PAC：只有 DLsite 相關網域走代�
 ```
 
 - **走代理的網域**：DLBooster 設定中的代理網域清單（DLsite、Ci-en、Chobit 等 DLsite 相關網站），其他網站一律直接連線。
-- **節點來源**：`DLBooster 資料夾\user\settings.dat`，讀不到時改讀 `config.yaml`。沒有任何內建節點，找不到 DLBooster 時不會連線。
+- **節點來源**：`DLBooster 資料夾\user\settings.dat`（開啟 DLBooster 時會更新），讀不到時改讀 DLBooster 內附的初始清單 `config.yaml`，並在選項頁、彈出視窗提醒開啟一次 DLBooster。沒有任何內建節點，找不到 DLBooster 時不會連線。
 - **DLBooster 資料夾的尋找順序**：
   1. 選項頁選擇的資料夾；
   2. 擴充功能資料夾的上層資料夾；
@@ -206,7 +208,8 @@ DLsite／Ci-en 分頁 ──► Chrome (PAC：只有 DLsite 相關網域走代�
 | 顯示「請先下載 DLBooster」 | 下載 DLBooster，並在選項頁選擇它的資料夾（步驟 1、步驟 6）。已經有 DLBooster 的話，請開啟一次讓它更新節點清單。也可以按「停用自動代理並直接開啟」，不透過代理直接瀏覽 |
 | 顯示「Chrome 的代理設定被其他擴充功能控制」 | 請停用其他代理類擴充功能（例如 SwitchyOmega） |
 | Chrome 啟動時跳出「停用開發人員模式擴充功能」提示 | 這是 Chrome 對未封裝擴充功能的提醒，關閉提示即可。**不要按「停用」**，否則擴充功能會停止運作 |
-| 所有節點皆無法連線 | 開啟一次 DLBooster 讓它更新節點清單，再到彈出視窗按「重新測速」 |
+| 所有節點皆無法連線 | 開啟 DLBooster 並按一次「開始」，讓它更新節點清單。擴充功能會自動重試並讀取新的節點清單，也可以到彈出視窗按「重新測速」 |
+| 選項頁提醒「目前使用 DLBooster 內附的初始節點清單」 | 表示還沒開啟過 DLBooster（沒有 `user\settings.dat`）。開啟 DLBooster 並按一次「開始」，再到選項頁按「重新檢查」 |
 | 紀錄檔 | `%LOCALAPPDATA%\DLsiteBoostHelper\host.log`、`core.log` |
 
 ## 常見問題

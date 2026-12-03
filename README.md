@@ -46,7 +46,8 @@ A Chrome extension that works alongside [DLBooster](https://dlbooster.com/global
 
 Detailed step-by-step instructions (in Traditional Chinese) are in [README-繁體中文.md](README-%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87.md) and in `Readme.txt` inside the download. In short:
 
-1. **Download DLBooster** from <https://dlbooster.com/global/>. Put it in a permanent folder (extract it first if it's a zip) and open it once so it downloads the node list.
+1. **Download DLBooster** from <https://dlbooster.com/global/>. Put it in a permanent folder (extract it first if it's a zip). Open DLBooster and click 「開始」 (Start) once so it downloads the latest node list (saved as `user\settings.dat`); you can close it afterwards.
+   - A freshly downloaded DLBooster has no `user` folder yet. The extension then falls back to the initial node list bundled with DLBooster (`config.yaml`). That usually works, but the list is fixed when DLBooster is released and stops working once DLBooster changes its nodes. When the node source is `config.yaml`, the options page reminds you to open DLBooster once.
 2. Download the latest `DLsite-Boost-Helper-v*.zip` (or `.rar`) from [Releases](https://github.com/GornBear/DLsite-Boost-Helper/releases), extract it, and put the `DLsite-Boost-Helper` folder in a permanent location.
    - Put it **in the same parent folder as the DLBooster folder** (for example `D:\Apps\DLBooster_1.3.4` and `D:\Apps\DLsite-Boost-Helper`) and DLBooster is found automatically.
    - Do not put it in Downloads, on the desktop, or inside a zip file.
@@ -97,7 +98,7 @@ DLsite / Ci-en tab ──► Chrome (PAC: only DLsite-related domains go through
 ```
 
 - **Proxied domains:** the proxy domain list in DLBooster's settings (DLsite, Ci-en, Chobit and other DLsite-related sites). Every other site connects directly.
-- **Node source:** `DLBooster folder\user\settings.dat`, with `config.yaml` as the fallback. Nothing is built in. If DLBooster can't be found, the extension won't connect.
+- **Node source:** `DLBooster folder\user\settings.dat` (updated whenever DLBooster runs), with DLBooster's bundled initial list `config.yaml` as the fallback. When the fallback is in use, the options page and the popup remind you to open DLBooster once. Nothing is built in. If DLBooster can't be found, the extension won't connect.
 - **How DLBooster is found:**
   1. the folder set on the options page;
   2. a parent folder of the extension folder;
@@ -159,6 +160,8 @@ Command-line install and uninstall:
 | It shows 「請先下載 DLBooster」 (Please download DLBooster first) | Download DLBooster, then choose its folder on the options page. If you already have it, open DLBooster once so it updates the node list |
 | 「Chrome 的代理設定被其他擴充功能控制」 (Chrome's proxy settings are controlled by another extension) | Turn off other proxy extensions, such as SwitchyOmega |
 | Chrome shows a "Disable developer mode extensions" prompt | Just close it. Do not click "Disable" |
+| 「所有節點皆無法連線」 (No node can connect) | Open DLBooster and click 「開始」 (Start) once so it updates the node list. The extension retries on its own and picks up the new list |
+| The options page says it is using DLBooster's bundled initial node list | DLBooster has never been opened, so there is no `user\settings.dat`. Open DLBooster, click 「開始」 (Start) once, then click 「重新檢查」 (Check again) on the options page |
 | Logs | `%LOCALAPPDATA%\DLsiteBoostHelper\host.log`, `core.log` |
 
 ## FAQ

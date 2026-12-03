@@ -31,7 +31,12 @@
   1. 到 DLBooster 官網下載：https://dlbooster.com/global/
   2. 放到固定的資料夾（下載的是壓縮檔的話請先解壓縮），並記下 DLBooster.exe 所在的資料夾
      （例如 D:\Apps\DLBooster_1.3.4）。
-  3. 開啟一次 DLBooster，讓它下載最新的節點清單。
+  3. 開啟 DLBooster 並按一次「開始」，讓它下載最新的節點清單
+     （會存成 user\settings.dat），之後可以關閉 DLBooster。
+
+  ＊ 剛下載的 DLBooster 還沒有 user 資料夾。這時會改用 DLBooster 內附的
+     初始節點清單（config.yaml），通常也能連線，但 DLBooster 更換節點後就會失效。
+     選項頁的「節點來源」顯示 config.yaml 時，會提醒你開啟一次 DLBooster。
 
   ＊ 之後不需要開著 DLBooster 的加速功能，本擴充功能只會讀取它的節點清單。
      若節點全部失效，再開啟一次 DLBooster 讓它更新節點清單即可。

@@ -85,7 +85,7 @@ function render(st) {
     ev.append(li);
   }
 
-  $('source').textContent = st.source ? `節點來源 (DLBooster)：${st.source}` : '';
+  $('source').textContent = st.source ? `節點來源 (DLBooster)：${st.source}${st.bootstrap ? '（內附的初始清單，建議開啟一次 DLBooster 更新）' : ''}` : '';
 }
 
 $('enabled').addEventListener('change', async e => {

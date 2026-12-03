@@ -97,6 +97,7 @@ function snapshot() {
     setup: setupKind(S.message),     // 'host'：需要安裝本機程式；'dlbooster'：需要安裝 / 設定 DLBooster
     dlboosterUrl: DLBOOSTER_URL,
     source: S.info?.source ?? null,
+    bootstrap: isBootstrap(S.info?.source),
     events: S.events
   };
 }
@@ -254,6 +255,14 @@ function onHostDisconnect(port) {
 
 const HOST_MISSING = '尚未安裝本機程式，請到擴充功能選項頁完成安裝';
 
+// 節點來源是 DLBooster 內附的 config.yaml (從未開啟過 DLBooster，沒有 user\settings.dat)：清單可能已過期
+const isBootstrap = source => /(^|[\\/])config\.yaml$/i.test(source || '');
+function allFailedMessage() {
+  return isBootstrap(S.info?.source)
+    ? '所有節點皆無法連線：目前使用 DLBooster 內附的初始節點清單，可能已過期。請開啟 DLBooster 並按一次「開始」更新節點清單，更新後會自動重試'
+    : '所有節點皆無法連線，將自動重試';
+}
+
 // 錯誤訊息需要使用者到選項頁處理的種類
 function setupKind(msg) {
   if (!msg) return null;
@@ -374,7 +383,7 @@ async function startSession() {
     }
     startMonitor();
     if (!best) {
-      setStatus('error', '所有節點皆無法連線，將自動重試');
+      setStatus('error', allFailedMessage());
       log('所有節點皆無法連線');
       return;
     }
@@ -401,8 +410,13 @@ async function startSession() {
 async function restartCore() {
   log('重新啟動代理核心');
   const info = await hostCall('restart');
+  const before = S.nodes.map(n => n.name).join('\n');
   S.info = info;
   S.current = null;
+  // 重新啟動時會重新讀取 DLBooster 的設定 (例如使用者剛開啟過 DLBooster 更新節點清單)
+  S.nodes = info.nodes.map(n => S.nodes.find(o => o.name === n.name && o.server === n.server)
+    || { name: n.name, server: n.server, delay: null, ok: null, testedAt: 0 });
+  if (S.nodes.map(n => n.name).join('\n') !== before) log(`節點清單已更新（${S.nodes.length} 個節點）`);
 }
 
 async function recoverCore() {
@@ -428,7 +442,7 @@ async function failover(reason) {
       best = await testAllAndPickBest();
     }
     if (!best) {
-      setStatus('error', '所有節點皆無法連線，將自動重試');
+      setStatus('error', allFailedMessage());
       if (S.events[0]?.text !== '所有節點皆無法連線') log('所有節點皆無法連線');
       return;
     }
