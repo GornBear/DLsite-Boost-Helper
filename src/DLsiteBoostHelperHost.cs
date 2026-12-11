@@ -55,7 +55,7 @@ namespace DLsiteBoostHelper
         static readonly object CoreLock = new object();
         static readonly JavaScriptSerializer Json = new JavaScriptSerializer { MaxJsonLength = int.MaxValue };
 
-        public const string Version = "1.0.2";
+        public const string Version = "1.0.3";
         public const string HostName = "com.dlsite_boost_helper.host";
         public const string ExtensionId = "ebfnfkbnbpfjikeifimfppicappianme";
         const string RegPath = @"Software\Google\Chrome\NativeMessagingHosts\" + HostName;
